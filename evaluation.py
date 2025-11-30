@@ -15,7 +15,7 @@ dataset = CameraDataset(image_list, label_list, target_size=224)
 dataloader = DataLoader(dataset, batch_size=16, shuffle=False)
 
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
-checkpoint = torch.load("camera_model_cnn.pth", map_location=device)
+checkpoint = torch.load("camera_model_cnn.pth", map_location=device, weights_only=False)
 model = MultiModalCNN(num_classes=len(checkpoint.get("class_names", class_names))).to(device)
 state_dict = checkpoint.get("model_state", checkpoint)
 model.load_state_dict(state_dict)

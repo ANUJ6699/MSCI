@@ -30,12 +30,6 @@ def extract_edges(image_path: str, target_size: int = 224) -> np.ndarray:
 	edges = np.expand_dims(edges, axis=2)
 	return edges
 
-
-def load_rgb(image_path: str, target_size: int = 224) -> np.ndarray:
-	rgb = _imread_resize(image_path, target_size).astype(np.float32) / 255.0
-	return rgb
-
-
 def extract_cfa_residual(image_path: str, target_size: int = 224) -> np.ndarray:
 	# Approximate CFA/demosaicing artifacts via mosaic -> demosaic -> residual
 	rgb = _imread_resize(image_path, target_size).astype(np.float32) / 255.0
